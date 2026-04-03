@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyMapr - Organise study tasks and deadlines</title>
+  <meta name="description" content="Add study tasks, organise deadlines, track progress, and manage priorities with the StudyMapr planner.">
+  <meta name="keywords" content="study planner, task planner, focus timer, pomodoro timer, study session timer, productivity timer, student tasks, deadlines, study schedule">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="StudyMapr home">
+        <span class="brand-mark">S</span>
+        <span>StudyMapr</span>
+      </a>
+      <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <a class="active" href="planner.html">Planner</a>
+        <a href="timer.html">Focus Timer</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro section">
+      <div class="container narrow">
+        <p class="eyebrow">Planner</p>
+        <h1>Your study tasks, organised in one place</h1>
+        <br><p class="center">Add your tasks and due dates. Let's keep your study organised.</p>
+      </div>
+    </section>
+    
+    <div class="section pt-0">
+      <div class="container dashboard-grid">
+        <aside class="card form-card">
+          <div class="card-head">
+            <h2>Add a study task</h2>
+            <p>Plan a session, an assignment or a revision block.</p>
+          </div>
+          <form id="taskForm" class="task-form" novalidate>
+            <div class="form-group">
+              <label for="subject">Subject or module</label>
+              <input id="subject" name="subject" type="text" placeholder="e.g. Web Design" required>
+              <small class="error" data-error-for="subject"></small>
+            </div>
+            <div class="form-group">
+              <label for="taskName">Task title</label>
+              <input id="taskName" name="taskName" type="text" placeholder="e.g. Finish homepage layout" required>
+              <small class="error" data-error-for="taskName"></small>
+            </div>
+            <div class="form-row two-col">
+              <div class="form-group">
+                <label for="dueDate">Due date</label>
+                <input id="dueDate" name="dueDate" type="date" required>
+                <small class="error" data-error-for="dueDate"></small>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Add task</button>
+            <p id="taskMessage" class="form-message" aria-live="polite"></p>
+          </form>
+        </aside>
+
+        <div class="planner-main">
+          <section class="stats-grid" aria-label="Planner summary">
+            <article class="card stat-card">
+              <p class="small-label">Total tasks</p>
+              <h3 id="totalTasks">0</h3>
+            </article>
+            <article class="card stat-card">
+              <p class="small-label">Completed</p>
+              <h3 id="completedTasks">0</h3>
+            </article>
+            <article class="card stat-card">
+              <p class="small-label">Still to do</p>
+              <h3 id="remainingTasks">0</h3>
+            </article>
+          </section>
+         
+
+          <div class="card toolbar-card">
+            <div class="toolbar">
+              <div>
+                <label for="taskFilter" class="sr-only">Filter tasks</label>
+                <select id="taskFilter">
+                  <option value="all">All tasks</option>
+                  <option value="completed">Completed</option>
+                  <option value="active">Active</option>
+                </select>
+              </div>
+              <button id="clearCompleted" class="btn btn-secondary" type="button">Clear completed</button>
+            </div>
+          </div>
+
+          <section class="card task-list-card">
+            <div class="card-head inline-head">
+              <h2>Your tasks</h2>
+              <p id="taskCountLabel">No tasks yet</p>
+            </div>
+            <div id="taskList" class="task-list"></div>
+            <div id="emptyState" class="empty-state">
+              <h3>Your planner is empty</h3>
+              <p>Add your first task to start building your study plan.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <p>StudyMapr</p>
+      <p>Plan smart. Focus better.</p>
+    </div>
+  </footer>
+</body>
+</html>

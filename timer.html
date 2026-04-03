@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyMapr - Timed study sessions for better focus</title>
+  <meta name="description" content="Use the StudyMapr focus timer to run short or long study sessions, reset your pace, and stay productive.">
+  <meta name="keywords" content="focus timer, pomodoro timer, study session timer, productivity timer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html" aria-label="StudyMapr home">
+        <span class="brand-mark">S</span>
+        <span>StudyMapr</span>
+      </a>
+      <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <a href="planner.html">Planner</a>
+        <a class="active" href="timer.html">Focus Timer</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-intro section">
+      <div class="container narrow">
+        <p class="eyebrow">Focus timer</p>
+        <h1>Work in clear, timed study blocks</h1>
+        <br><p class="center">Choose a session length, start the timer and use the countdown to stay on task. Short focused sessions are often easier to stick to than one long and messy study marathon.</p>
+      </div>
+    </section>
+
+    <div class="section pt-0">
+      <div class="container timer-layout">
+        <div class="card timer-card">
+          <div class="timer-options" role="group" aria-label="Select timer duration">
+            <button class="timer-preset active" type="button" data-minutes="25">25 min</button>
+            <button class="timer-preset" type="button" data-minutes="45">45 min</button>
+            <button class="timer-preset" type="button" data-minutes="60">60 min</button>
+          </div>
+          <div class="timer-face" aria-live="polite">
+            <span id="timerDisplay">25:00</span>
+          </div>
+          <p id="timerStatus" class="timer-status">Ready to begin a 25 minute focus session.</p>
+          <div class="timer-controls">
+            <button id="startTimer" class="btn btn-primary" type="button">Start</button>
+            <button id="pauseTimer" class="btn btn-secondary" type="button">Pause</button>
+            <button id="resetTimer" class="btn btn-secondary" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="stack-col">
+          <article class="card tip-card">
+            <p class="small-label">Focus tip</p>
+            <h2>Make each session specific</h2>
+            <br><p>Before you start the timer, decide exactly what you are going to do. A clear task beats a vague goal every time.</p>
+          </article>
+
+          <section class="card faq-card">
+            <div class="card-head">
+              <h2>Quick study tips</h2>
+              <p>Small habits can make timed study sessions more effective.</p>
+            </div>
+            <div class="accordion">
+              <button class="accordion-trigger" type="button" aria-expanded="false">
+                Why use a timer when studying?
+              </button>
+              <div class="accordion-panel">
+                <p>A timer gives your session a clear beginning and end. That makes it easier to start, easier to stay focused and easier to take breaks without guilt.</p>
+              </div>
+            </div>
+            <div class="accordion">
+              <button class="accordion-trigger" type="button" aria-expanded="false">
+                What should I do during a break?
+              </button>
+              <div class="accordion-panel">
+                <p>Step away from your screen, stretch, get water, or walk for a couple minutes. The goal is to reset your attention before the next session begins.</p>
+              </div>
+            </div>
+            <div class="accordion">
+              <button class="accordion-trigger" type="button" aria-expanded="false">
+                How long should a study session be?
+              </button>
+              <div class="accordion-panel">
+                <p>There is no perfect number. Shorter sessions are better for difficult tasks or low energy days, while longer sessions can work well when you already have momentum.</p>
+              </div>
+            </div>
+          </section>
+      </div>
+    </div>
+  </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <p>StudyMapr</p>
+      <p>Plan smart. Focus better.</p>
+    </div>
+  </footer>
+</body>
+</html>
